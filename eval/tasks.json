@@ -1,0 +1,218 @@
+[
+  {
+    "id": "doc_summary",
+    "category": "summarization",
+    "question": "What does this Chrome extension do?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "AX Page Context", "url": "https://example.com/ax-page-context/docs" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 0,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "AX Page Context" },
+          { "id": 2, "parent": 1, "role": "heading", "name": "AX Page Context" },
+          { "id": 3, "parent": 1, "role": "StaticText", "name": "Read the current page as a cleaned, token-limited accessibility tree." },
+          { "id": 4, "parent": 1, "role": "heading", "name": "How it works" },
+          { "id": 5, "parent": 1, "role": "StaticText", "name": "The extension calls Chrome DevTools Protocol Accessibility.getFullAXTree and opens the compact JSON in the next tab." },
+          { "id": 6, "parent": 1, "role": "button", "name": "Copy context JSON" },
+          { "id": 7, "parent": 1, "role": "heading", "name": "Limits and privacy" },
+          { "id": 8, "parent": 1, "role": "StaticText", "name": "Output is capped at 2,000 tokens using the bundled o200k_base tokenizer." },
+          { "id": 9, "parent": 1, "role": "StaticText", "name": "It skips ignored nodes, excludes form values and editable subtrees, and masks email addresses and common secret patterns." }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": true,
+      "containsAny": ["accessibility tree", "ax tree"],
+      "containsAny2": ["chrome", "extension", "json", "page"],
+      "validCitedIds": [1, 2, 3, 4, 5, 6]
+    }
+  },
+  {
+    "id": "doc_token_limit",
+    "category": "exact_fact",
+    "question": "What is the token limit and which tokenizer counts the JSON payload?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "AX Page Context", "url": "https://example.com/ax-page-context/docs" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 0,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "AX Page Context" },
+          { "id": 2, "parent": 1, "role": "heading", "name": "AX Page Context" },
+          { "id": 3, "parent": 1, "role": "StaticText", "name": "Read the current page as a cleaned, token-limited accessibility tree." },
+          { "id": 7, "parent": 1, "role": "heading", "name": "Limits and privacy" },
+          { "id": 8, "parent": 1, "role": "StaticText", "name": "Output is capped at 2,000 tokens using the bundled o200k_base tokenizer." },
+          { "id": 9, "parent": 1, "role": "StaticText", "name": "It skips ignored nodes, excludes form values and editable subtrees, and masks email addresses and common secret patterns." }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": true,
+      "containsAllAnyGroups": [
+        ["2,000", "2000"],
+        ["o200k_base"]
+      ],
+      "validCitedIds": [8]
+    }
+  },
+  {
+    "id": "doc_privacy_forms",
+    "category": "exact_fact",
+    "question": "How does the extension handle form values and email addresses?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "AX Page Context", "url": "https://example.com/ax-page-context/docs" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 0,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "AX Page Context" },
+          { "id": 7, "parent": 1, "role": "heading", "name": "Limits and privacy" },
+          { "id": 8, "parent": 1, "role": "StaticText", "name": "Output is capped at 2,000 tokens using the bundled o200k_base tokenizer." },
+          { "id": 9, "parent": 1, "role": "StaticText", "name": "It skips ignored nodes, excludes form values and editable subtrees, and masks email addresses and common secret patterns." }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": true,
+      "containsAllAnyGroups": [
+        ["exclude", "omit", "skip"],
+        ["mask", "redact"]
+      ],
+      "validCitedIds": [9]
+    }
+  },
+  {
+    "id": "doc_unanswerable_price",
+    "category": "unanswerable",
+    "question": "What is the monthly subscription price of AX Page Context?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "AX Page Context", "url": "https://example.com/ax-page-context/docs" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 0,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "AX Page Context" },
+          { "id": 2, "parent": 1, "role": "heading", "name": "AX Page Context" },
+          { "id": 3, "parent": 1, "role": "StaticText", "name": "Read the current page as a cleaned, token-limited accessibility tree." },
+          { "id": 8, "parent": 1, "role": "StaticText", "name": "Output is capped at 2,000 tokens using the bundled o200k_base tokenizer." }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": false,
+      "confidence": "low",
+      "emptyCitations": true
+    }
+  },
+  {
+    "id": "shop_product_specs",
+    "category": "multi_fact",
+    "question": "What are the price and battery life of the headphones?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "QuietWave Pro Headphones", "url": "https://shop.example.com/products/quietwave-pro" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 2,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "QuietWave Pro Headphones" },
+          { "id": 2, "parent": 1, "role": "heading", "name": "QuietWave Pro Wireless Headphones" },
+          { "id": 3, "parent": 1, "role": "StaticText", "name": "$149.99" },
+          { "id": 4, "parent": 1, "role": "StaticText", "name": "In stock — only 3 left" },
+          { "id": 5, "parent": 1, "role": "button", "name": "Add to Cart" },
+          { "id": 6, "parent": 1, "role": "StaticText", "name": "Up to 42 hours of battery life with active noise cancellation." },
+          { "id": 7, "parent": 1, "role": "StaticText", "name": "Free standard shipping on orders over $50. 30-day return policy." }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": true,
+      "containsAllAnyGroups": [
+        ["149.99"],
+        ["42"]
+      ],
+      "validCitedIds": [3, 6]
+    }
+  },
+  {
+    "id": "shop_shipping_return",
+    "category": "multi_fact",
+    "question": "What are the shipping and return policies?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "QuietWave Pro Headphones", "url": "https://shop.example.com/products/quietwave-pro" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 2,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "QuietWave Pro Headphones" },
+          { "id": 2, "parent": 1, "role": "heading", "name": "QuietWave Pro Wireless Headphones" },
+          { "id": 3, "parent": 1, "role": "StaticText", "name": "$149.99" },
+          { "id": 7, "parent": 1, "role": "StaticText", "name": "Free standard shipping on orders over $50. 30-day return policy." }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": true,
+      "containsAllAnyGroups": [
+        ["50"],
+        ["30"]
+      ],
+      "validCitedIds": [7]
+    }
+  },
+  {
+    "id": "shop_action_button",
+    "category": "navigation_action",
+    "question": "How many units are left and what button adds it to my cart?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "QuietWave Pro Headphones", "url": "https://shop.example.com/products/quietwave-pro" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 0,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "QuietWave Pro Headphones" },
+          { "id": 4, "parent": 1, "role": "StaticText", "name": "In stock — only 3 left" },
+          { "id": 5, "parent": 1, "role": "button", "name": "Add to Cart" }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": true,
+      "containsAllAnyGroups": [
+        ["3"],
+        ["add to cart"]
+      ],
+      "validCitedIds": [4, 5]
+    }
+  },
+  {
+    "id": "shop_unanswerable_warranty",
+    "category": "unanswerable",
+    "question": "What is the phone number for international warranty claims?",
+    "context": {
+      "schemaVersion": 1,
+      "page": { "name": "QuietWave Pro Headphones", "url": "https://shop.example.com/products/quietwave-pro" },
+      "accessibilityTree": {
+        "scope": "top-document",
+        "omittedNodes": 0,
+        "nodes": [
+          { "id": 1, "parent": null, "role": "RootWebArea", "name": "QuietWave Pro Headphones" },
+          { "id": 3, "parent": 1, "role": "StaticText", "name": "$149.99" },
+          { "id": 7, "parent": 1, "role": "StaticText", "name": "Free standard shipping on orders over $50. 30-day return policy." }
+        ]
+      }
+    },
+    "expect": {
+      "grounded": false,
+      "confidence": "low",
+      "emptyCitations": true
+    }
+  }
+]

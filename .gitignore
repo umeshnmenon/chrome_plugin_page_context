@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.secret
+
+# Generated local extension config containing API key
+config.js
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs and local caches
+*.log
+npm-debug.log*
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Raw/temporary benchmark outputs
+eval/tmp/

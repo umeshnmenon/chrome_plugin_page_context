@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page context</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Page context</h1>
+      <p id="url"></p>
+      <p id="status" role="status">Loading capture…</p>
+    </header>
+
+    <section id="chat" class="chat" hidden>
+      <div class="chat-toolbar">
+        <h2>Ask this page</h2>
+        <div class="chat-controls">
+          <label class="model-label" for="model">Model</label>
+          <select id="model" aria-label="Choose Gemini model"></select>
+          <button id="clear-chat" type="button">Clear chat</button>
+        </div>
+      </div>
+
+      <p id="key-warning" class="warning" hidden></p>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite">
+        <div id="chat-empty" class="chat-empty">
+          <p>Ask anything about the captured page. Replies stream live, validate against a JSON schema, and retry once if validation fails.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-prompt="Summarize what this page is about.">Summarize this page</button>
+            <button type="button" class="chip" data-prompt="List the main headings, actions, or links available on this page.">Main headings &amp; links</button>
+            <button type="button" class="chip" data-prompt="What is the primary topic and purpose of this page?">Page purpose</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="chat-form" class="chat-form">
+        <label class="sr-only" for="question">Ask a question about this page</label>
+        <textarea
+          id="question"
+          rows="2"
+          placeholder="Ask a question about this page… (Enter to send, Shift+Enter for new line)"
+        ></textarea>
+        <div class="form-actions">
+          <button id="send" type="submit">Send</button>
+          <button id="stop" type="button" hidden>Stop</button>
+        </div>
+      </form>
+      <p id="chat-status" class="chat-status" role="status"></p>
+    </section>
+
+    <section id="capture" hidden>
+      <div class="toolbar">
+        <h2>Accessibility tree</h2>
+        <button id="copy" type="button">Copy context JSON</button>
+      </div>
+      <ol id="tree"></ol>
+      <details>
+        <summary>View context JSON</summary>
+        <pre id="json"></pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
