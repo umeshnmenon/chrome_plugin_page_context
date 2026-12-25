@@ -3,67 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page context</title>
+  <title>AX Page Context</title>
   <link rel="stylesheet" href="viewer.css">
   <script type="module" src="viewer.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <h1 id="title">Page context</h1>
-      <p id="url"></p>
-      <p id="status" role="status">Loading capture…</p>
-    </header>
-
-    <section id="chat" class="chat" hidden>
-      <div class="chat-toolbar">
-        <h2>Ask this page</h2>
-        <div class="chat-controls">
-          <label class="model-label" for="model">Model</label>
-          <select id="model" aria-label="Choose Gemini model"></select>
-          <button id="clear-chat" type="button">Clear chat</button>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-titles">
+          <h1 id="title">AX Page Context</h1>
+          <p id="url" class="header-url"></p>
         </div>
+        <div class="header-actions">
+          <button id="recapture" class="icon-btn" type="button" title="Recapture active tab" aria-label="Recapture active tab">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path fill="currentColor" d="M13.65 2.35A8 8 0 1 0 15.8 9h-1.6a6.4 6.4 0 1 1-1.68-5.52L10 6h6V0l-2.35 2.35Z"/>
+            </svg>
+          </button>
+          <button id="close-panel" class="icon-btn" type="button" title="Close sidebar" aria-label="Close sidebar">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path fill="currentColor" d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <p id="status" class="header-status" role="status">Ready · click extension icon on any page to capture</p>
+
+      <div class="model-bar">
+        <label class="model-label" for="model">Model</label>
+        <select id="model" aria-label="Choose Gemini model"></select>
       </div>
 
       <p id="key-warning" class="warning" hidden></p>
 
-      <div id="chat-messages" class="chat-messages" aria-live="polite">
-        <div id="chat-empty" class="chat-empty">
-          <p>Ask anything about the captured page. Replies stream live, validate against a JSON schema, and retry once if validation fails.</p>
-          <div class="chips">
-            <button type="button" class="chip" data-prompt="Summarize what this page is about.">Summarize this page</button>
-            <button type="button" class="chip" data-prompt="List the main headings, actions, or links available on this page.">Main headings &amp; links</button>
-            <button type="button" class="chip" data-prompt="What is the primary topic and purpose of this page?">Page purpose</button>
+      <nav class="tabs" role="tablist" aria-label="Sidebar views">
+        <button id="tab-chat" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-chat" tabindex="-1">
+          Chat
+        </button>
+        <button id="tab-agent" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-agent" tabindex="0">
+          PR Agent <span id="pr-tab-badge" class="tab-badge" hidden></span>
+        </button>
+        <button id="tab-tree" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-tree" tabindex="-1">
+          AX Tree
+        </button>
+      </nav>
+    </header>
+
+    <main class="panels">
+      <section id="panel-chat" class="panel panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+        <div id="chat-no-capture" class="empty-state">
+          <p>No page captured yet.</p>
+          <p class="muted-sm">Open an HTTP/HTTPS page and click the extension icon to capture its accessibility tree, or use the <strong>PR Agent</strong> tab anytime.</p>
+        </div>
+
+        <div id="chat" class="chat-shell" hidden>
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <div id="chat-empty" class="chat-empty">
+              <p>Ask anything about the captured page. Replies stream live and validate against a JSON schema.</p>
+              <div class="chips">
+                <button type="button" class="chip" data-prompt="Summarize what this page is about.">Summarize</button>
+                <button type="button" class="chip" data-prompt="List the main headings, actions, or links available on this page.">Headings &amp; links</button>
+                <button type="button" class="chip" data-prompt="What is the primary topic and purpose of this page?">Page purpose</button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <form id="chat-form" class="chat-form">
-        <label class="sr-only" for="question">Ask a question about this page</label>
-        <textarea
-          id="question"
-          rows="2"
-          placeholder="Ask a question about this page… (Enter to send, Shift+Enter for new line)"
-        ></textarea>
-        <div class="form-actions">
-          <button id="send" type="submit">Send</button>
-          <button id="stop" type="button" hidden>Stop</button>
+          <form id="chat-form" class="chat-composer">
+            <label class="sr-only" for="question">Ask a question about this page</label>
+            <textarea
+              id="question"
+              rows="2"
+              placeholder="Ask about this page… (Enter to send)"
+            ></textarea>
+            <div class="composer-bar">
+              <span id="chat-status" class="status-text" role="status"></span>
+              <div class="btn-group">
+                <button id="clear-chat" class="btn-sm" type="button">Clear</button>
+                <button id="stop" class="btn-sm" type="button" hidden>Stop</button>
+                <button id="send" class="btn-sm btn-primary" type="submit">Send</button>
+              </div>
+            </div>
+          </form>
         </div>
-      </form>
-      <p id="chat-status" class="chat-status" role="status"></p>
-    </section>
+      </section>
 
-    <section id="capture" hidden>
-      <div class="toolbar">
-        <h2>Accessibility tree</h2>
-        <button id="copy" type="button">Copy context JSON</button>
-      </div>
-      <ol id="tree"></ol>
-      <details>
-        <summary>View context JSON</summary>
-        <pre id="json"></pre>
-      </details>
-    </section>
-  </main>
+      <section id="panel-agent" class="panel panel-scroll" role="tabpanel" aria-labelledby="tab-agent">
+        <p class="panel-note">Read-only review of public GitHub PRs using live API evidence and Gemini. Nothing is posted to GitHub.</p>
+
+        <div id="agent-target-row" class="target-row" hidden>
+          <div class="target-info">
+            <span id="agent-target" class="target-name"></span>
+            <span id="agent-target-badge" class="badge"></span>
+          </div>
+          <button id="agent-change-url" class="btn-link" type="button">Change PR</button>
+        </div>
+
+        <div id="agent-url-group" class="url-group">
+          <div class="url-label-row">
+            <label for="agent-url-input" class="field-label">GitHub PR URL</label>
+            <button id="agent-use-page" class="btn-link" type="button" hidden>Use current page</button>
+          </div>
+          <input
+            id="agent-url-input"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://github.com/owner/repo/pull/123"
+          >
+          <p id="agent-url-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <form id="agent-form" class="agent-form">
+          <label for="agent-question" class="field-label">Review prompt</label>
+          <textarea id="agent-question" rows="3" maxlength="2000">Review this PR. Check the latest reviews, CI, changed files and calculate the change size. Identify blockers and recommend what I should do next.</textarea>
+          <div class="agent-actions">
+            <div class="btn-group">
+              <button id="agent-run" class="btn-sm btn-primary" type="submit">Run review</button>
+              <button id="agent-stop" class="btn-sm" type="button" hidden>Stop</button>
+            </div>
+            <button id="agent-download" class="btn-sm" type="button" disabled>Export JSON</button>
+          </div>
+        </form>
+
+        <p id="agent-status" class="status-text agent-status" role="status"></p>
+
+        <div id="agent-output" class="agent-output" hidden>
+          <div class="output-block">
+            <h2>Review</h2>
+            <p id="agent-answer" class="agent-answer" aria-live="polite"></p>
+          </div>
+
+          <details class="trace-section" open>
+            <summary class="trace-heading">
+              Execution trace <span id="agent-trace-count" class="muted-sm">(0)</span>
+            </summary>
+            <div id="agent-events" class="agent-events" aria-live="polite"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-tree" class="panel panel-scroll" role="tabpanel" aria-labelledby="tab-tree" hidden>
+        <div id="tree-no-capture" class="empty-state">
+          <p>No accessibility tree captured yet.</p>
+          <p class="muted-sm">Click the extension icon on an HTTP/HTTPS page to capture its accessibility context.</p>
+        </div>
+
+        <div id="capture" hidden>
+          <div class="panel-toolbar">
+            <span id="tree-stats" class="muted-sm"></span>
+            <button id="copy" class="btn-sm" type="button">Copy JSON</button>
+          </div>
+          <ol id="tree" class="ax-tree"></ol>
+          <details class="json-details">
+            <summary>View context JSON</summary>
+            <pre id="json"></pre>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
