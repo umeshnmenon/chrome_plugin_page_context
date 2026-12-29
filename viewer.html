@@ -127,6 +127,16 @@
             <button id="agent-download" class="btn-sm" type="button" disabled>Export JSON</button>
           </div>
         </form>
+        <section class="readiness-section" aria-label="Merge readiness">
+          <h2>Session 4 · Merge Readiness</h2>
+          <p class="panel-note">Live CI and merge blockers · local read-only service · advisory only</p>
+          <button id="readiness-run" class="btn-sm btn-primary" type="button">Assess merge readiness</button>
+          <button id="readiness-open" class="btn-sm" type="button" disabled>Open Prefab dashboard in browser tab</button>
+          <p id="readiness-output" role="status" aria-live="polite"></p>
+          <iframe id="readiness-dashboard" title="PR readiness dashboard" sandbox=""
+            style="width:100%;height:490px;border:1px solid #cbd5e1;border-radius:8px" hidden></iframe>
+        </section>
+
 
         <p id="agent-status" class="status-text agent-status" role="status"></p>
 

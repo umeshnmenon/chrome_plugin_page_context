@@ -1,3 +1,4 @@
+import { initReadinessUI } from './readiness-ui.js';
 import { parsePR, runAgent } from './agent.js';
 
 export function initPRAgent({ context = null, tokenCount = 0, apiKey, modelSelect }) {
@@ -215,6 +216,7 @@ export function initPRAgent({ context = null, tokenCount = 0, apiKey, modelSelec
   });
 
   syncTargetUI();
+  initReadinessUI(() => getActiveTarget()?.target?.url ?? '');
 
   return {
     updateContext({ context: nextContext = null, tokenCount: nextTokenCount = 0 }) {

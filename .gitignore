@@ -30,3 +30,7 @@ __pycache__/
 
 # Raw/temporary benchmark outputs
 eval/tmp/
+
+data/
+.session4-backup/
+llm-logs/session4-live.json
